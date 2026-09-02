@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тест на тип личности</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     НАСТРОЙКИ — в самом низу файла, блок <script id="config">.
+     Там: названия 16 типов, ссылка на личку/бота, текст кнопки.
+     ============================================================ -->
+
+<style>
+:root{
+  --paper:#EBEAE1;
+  --card:#FBFAF5;
+  --ink:#153F3C;
+  --ink2:#0C2A28;
+  --accent:#C25B39;
+  --gold:#A9823A;
+  --muted:#6C685C;
+  --line:#D9D6C9;
+  --shadow:0 1px 0 rgba(12,42,40,.04), 0 10px 30px -18px rgba(12,42,40,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink2);font-family:'Onest',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px 130px}
+.uni{font-family:'Unbounded',system-ui,sans-serif}
+
+.screen{display:none;animation:fade .45s ease both}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}}
+
+/* --- тёмный герой (интро/результат) --- */
+.hero{background:radial-gradient(120% 80% at 100% 0%, rgba(194,91,57,.20), transparent 60%),linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#F3F1E8;border-radius:20px;border-bottom:3px solid var(--gold);padding:38px 26px 34px;position:relative;overflow:hidden;margin-top:22px}
+.hero:before{content:"16";position:absolute;right:-8px;top:-26px;font-family:'Unbounded';font-weight:800;font-size:150px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none}
+.hero .eyebrow{font-family:'Unbounded';font-weight:600;font-size:11px;letter-spacing:.30em;text-transform:uppercase;color:#E9B79E;margin-bottom:16px}
+.hero h1{font-family:'Unbounded';font-weight:800;font-size:clamp(26px,7vw,40px);line-height:1.04;letter-spacing:-.01em;margin-bottom:14px;color:#FCFAF2}
+.hero p{max-width:46ch;color:#CFD8D2;font-size:15px}
+.hero .howto{margin-top:20px;padding:13px 16px;border:1px solid rgba(255,255,255,.16);border-radius:12px;font-size:14px;color:#EAD9CE}
+
+/* --- вопрос --- */
+.qhead{padding-top:26px}
+.counter{font-family:'Unbounded';font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:24px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .35s ease}
+.qtext{font-family:'Unbounded';font-weight:600;font-size:clamp(19px,4.6vw,25px);line-height:1.22;color:var(--ink);margin-bottom:22px}
+
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;font-family:'Onest',sans-serif;font-size:16px;color:var(--ink2);cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;-webkit-tap-highlight-color:transparent;box-shadow:var(--shadow)}
+.opt:hover{border-color:var(--gold)}
+.opt.sel{border-color:var(--accent);background:#F7EBE4;box-shadow:0 0 0 1.5px var(--accent) inset}
+.opt:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.opt.skip{color:var(--ink2)}
+.opt.skip.sel{color:var(--ink2);border-color:var(--accent);background:#F7EBE4;box-shadow:0 0 0 1.5px var(--accent) inset}
+
+/* --- кнопки внизу --- */
+.foot{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,var(--paper) 70%,transparent);padding:16px 20px 22px}
+.foot .inner{max-width:680px;margin:0 auto;display:flex;gap:10px}
+.btn{border:none;border-radius:40px;font-family:'Unbounded',sans-serif;font-weight:600;font-size:15px;padding:16px;cursor:pointer;transition:background .18s ease,opacity .18s ease}
+.btn.main{flex:1;background:var(--accent);color:#fff}
+.btn.main:hover{background:#a94a2c}
+.btn.main:disabled{background:#C9BEB2;cursor:not-allowed}
+.btn.ghost{flex:0 0 34%;background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:rgba(21,63,60,.06)}
+
+/* --- результат --- */
+.res .eyebrow{font-family:'Unbounded';font-weight:600;font-size:11px;letter-spacing:.30em;text-transform:uppercase;color:#E9B79E;margin-bottom:14px}
+.res .code{font-family:'Unbounded';font-weight:800;font-size:clamp(54px,18vw,96px);line-height:1;letter-spacing:.04em;color:#FCFAF2;margin-bottom:8px}
+.res .tname{font-family:'Unbounded';font-weight:600;font-size:clamp(18px,5vw,26px);color:#F3D9C9;margin-bottom:6px}
+.res .axes{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.res .ax{font-size:13px;color:#CFD8D2;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:6px 12px}
+.res-cta{margin-top:26px}
+.res-cta .btn.main{width:100%;flex:none}
+.brandmark{margin-top:20px;font-family:'Unbounded';font-weight:400;font-size:11px;letter-spacing:.20em;text-transform:uppercase;color:rgba(243,241,232,.55);text-align:center}
+.res-back{margin-top:14px}
+.res-back .btn{width:100%;background:transparent;color:#EAD9CE;border:1.5px solid rgba(255,255,255,.25)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ИНТРО -->
+  <section class="screen on" id="screen-intro">
+    <div class="hero">
+      <div class="eyebrow">Тест на тип личности</div>
+      <h1>Всего 10 минут, чтобы получить точное описание того, кто вы</h1>
+      <p>И какую стратегию выбрать под свой типаж. Отвечайте так, как есть, а не как хотелось бы — тогда результат будет точным.</p>
+      <div class="howto">В каждом вопросе выберите вариант, который ближе. Если оба не про вас, выбирайте «затрудняюсь с ответом».</div>
+    </div>
+  </section>
+
+  <!-- ВОПРОСЫ -->
+  <div id="questions"></div>
+
+  <!-- РЕЗУЛЬТАТ -->
+  <section class="screen" id="screen-result">
+    <div class="hero res">
+      <div class="eyebrow">Ваш тип</div>
+      <div class="code" id="res-code">—</div>
+      <div class="tname" id="res-name"></div>
+      <div class="axes" id="res-axes"></div>
+      <div class="res-cta">
+        <button class="btn main" id="res-cta">Забери расшифровку</button>
+      </div>
+      <div class="res-back">
+        <button class="btn" id="res-back">Пройти заново</button>
+      </div>
+      <div class="brandmark" id="brand-result"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ПОДВАЛ -->
+<div class="foot" id="foot" style="display:none">
+  <div class="inner">
+    <button class="btn ghost" id="back" style="display:none">Назад</button>
+    <button class="btn main" id="next">Далее</button>
+  </div>
+</div>
+
+<!-- ============================================================
+                        НАСТРОЙКИ
+     ============================================================ -->
+<script id="config">
+const CONFIG = {
+
+  // Названия 16 типов. Впишите свои между кавычек напротив кода.
+  // Пусто "" — тогда на экране будет только код (например ENFP).
+  typeNames: {
+    "ISTJ":"Инспектор", "ISFJ":"Хранитель", "INFJ":"Провидец", "INTJ":"Аналитик",
+    "ISTP":"Мастер", "ISFP":"Художник (Артист)", "INFP":"Идеалист", "INTP":"Инноватор",
+    "ESTP":"Предприниматель", "ESFP":"Душа компании", "ENFP":"Коммуникатор", "ENTP":"Изобретатель",
+    "ESTJ":"Администратор", "ESFJ":"Учитель", "ENFJ":"Наставник", "ENTJ":"Полководец"
+  },
+
+  // Куда ведёт кнопка (ваша личка или бот). {code} подставит тип, если нужно.
+  // Оставьте "" — кнопка не появится.
+  ctaLink: "https://t.me/m/y1ztp6PPMGFk",
+  ctaText: "Забери расшифровку",
+
+  // Показывать буквы-оси под кодом (E · N · F · P). true/false.
+  showAxes: true,
+
+  // Подпись внизу.
+  brandHandle: "",
+
+  // Сторона по умолчанию, если на шкале ровно поровну.
+  tieDefault: { EI:"I", SN:"N", TF:"F", JP:"P" },
+
+  // Вопросы теста. prompt — подводка, a/b — два варианта, p — какой букве +1.
+  questions: [
+    { prompt:"Быть публичным человеком", a:{t:"для меня это непросто", p:"I"}, b:{t:"понравится мне, люблю быть на виду", p:"E"} },
+    { prompt:"В разговоре", a:{t:"я первым начинаю диалог", p:"E"}, b:{t:"скорее жду, когда диалог начнут со мной", p:"I"} },
+    { prompt:"Меня привлекает", a:{t:"всё новое и неизведанное", p:"N"}, b:{t:"всё практичное и то, что даёт ощутимый результат", p:"S"} },
+    { prompt:"Я предпочитаю", a:{t:"комфортную и дружелюбную атмосферу, мне важны отношения в коллективе", p:"F"}, b:{t:"могу спокойно работать в любом месте, мне важно дело и задача", p:"T"} },
+    { prompt:"Меня скорее упрекнут", a:{t:"в мечтательности, чем в дотошности", p:"N"}, b:{t:"в дотошности, нежели в мечтательности", p:"S"} },
+    { prompt:"Я предпочитаю", a:{t:"систему и строгий порядок", p:"J"}, b:{t:"свободу и импровизацию", p:"P"} },
+    { prompt:"Я", a:{t:"легко отказываю людям", p:"T"}, b:{t:"не люблю говорить «нет»", p:"F"} },
+    { prompt:"Меня раздражает", a:{t:"рутина", p:"N"}, b:{t:"неконкретность", p:"S"} },
+    { prompt:"Я чаще", a:{t:"опираюсь на план", p:"J"}, b:{t:"действую в соответствии с ситуацией", p:"P"} },
+    { prompt:"Порой мне говорят, что", a:{t:"я твёрд и безэмоционален", p:"T"}, b:{t:"я слишком мягкий человек", p:"F"} },
+    { prompt:"Мне более свойственна", a:{t:"тактичность", p:"F"}, b:{t:"принципиальность", p:"T"} },
+    { prompt:"Обычно я", a:{t:"делаю дела по порядку, как запланировал", p:"J"}, b:{t:"делаю несколько дел одновременно, по настроению", p:"P"} },
+    { prompt:"Мне чаще говорят, что я", a:{t:"душевный и приятный человек", p:"F"}, b:{t:"обстоятельный и логически мыслящий человек", p:"T"} },
+    { prompt:"Мне нравится", a:{t:"заранее договариваться о вечеринках и мероприятиях", p:"J"}, b:{t:"иметь возможность в последний момент решать, как развлечься", p:"P"} },
+    { prompt:"В моей жизни", a:{t:"много свободы и простора для импровизации", p:"P"}, b:{t:"всё достаточно определено и упорядочено", p:"J"} },
+    { prompt:"Обычно я", a:{t:"могу легко разговаривать практически с любым человеком в течение любого времени", p:"E"}, b:{t:"могу найти тему для разговора только с немногими людьми и только в определённых ситуациях", p:"I"} },
+    { prompt:"В компании я", a:{t:"всегда легко и открыто проявляю себя", p:"E"}, b:{t:"веду себя довольно сдержанно", p:"I"} },
+    { prompt:"Что хуже? Быть:", a:{t:"бесчувственным", p:"F"}, b:{t:"неблагоразумным", p:"T"} },
+    { prompt:"Мне больше нравится работать под руководством человека, который", a:{t:"тактичный и доброжелательный", p:"F"}, b:{t:"объективный и справедливый", p:"T"} },
+    { prompt:"Следование плотному расписанию для меня", a:{t:"привычно и комфортно", p:"J"}, b:{t:"ограничивает и лишает свободы", p:"P"} },
+    { prompt:"В выходной день я чаще предпочту", a:{t:"провести время с близкими или в одиночестве", p:"I"}, b:{t:"провести время с друзьями, в компании", p:"E"} },
+    { prompt:"Я", a:{t:"предпочитаю иметь долгосрочные планы и цели, мне важно понимать, куда я двигаюсь в дальней перспективе", p:"J"}, b:{t:"предпочитаю ставить цели на короткие отрезки времени", p:"P"} },
+    { prompt:"Я", a:{t:"фиксирую траты и доходы, веду учёт", p:"J"}, b:{t:"не склонен вести учёт расходов", p:"P"} },
+    { prompt:"В общении я", a:{t:"с удовольствием могу поддержать философские темы, разговоры о новых открытиях и теоретических концепциях", p:"N"}, b:{t:"не люблю, когда люди философствуют, важны практические действия и проверенные схемы, а не отвлечённые теории", p:"S"} },
+    { prompt:"В диалоге я", a:{t:"больше говорю", p:"E"}, b:{t:"больше слушаю", p:"I"} },
+    { prompt:"Когда ситуация неожиданно меняется", a:{t:"это выбивает меня из колеи", p:"J"}, b:{t:"я спокойно перестраиваюсь", p:"P"} },
+    { prompt:"При оценке других людей я полагаюсь", a:{t:"на свои чувства и отношение к человеку", p:"F"}, b:{t:"на оценку конкретных поступков и выводы на их основе", p:"T"} },
+    { prompt:"Мне важнее", a:{t:"творческий подход к делу, однообразие меня угнетает", p:"N"}, b:{t:"практический подход, я не буду изобретать велосипед, если и так всё работает", p:"S"} },
+    { prompt:"В работе мне важнее возможность", a:{t:"сосредоточиться и подумать над задачей в одиночку", p:"I"}, b:{t:"обсуждать с коллегами те или иные решения", p:"E"} },
+    { prompt:"Я чаще", a:{t:"нахожусь в своих мыслях, размышлениях над новыми идеями, могу пофантазировать", p:"N"}, b:{t:"решаю конкретные насущные задачи в ситуации «здесь и сейчас», меня сложно назвать мечтателем", p:"S"} },
+    { prompt:"Я предпочитаю", a:{t:"планировать свой день заранее и чётко понимать список задач на день", p:"J"}, b:{t:"оставаться гибким в течение дня и иметь возможность менять свои планы", p:"P"} },
+    { prompt:"Про меня говорят, что я человек", a:{t:"рассудительный", p:"T"}, b:{t:"чуткий и душевный", p:"F"} },
+    { prompt:"Я пишу планы", a:{t:"время от времени, выполнять удаётся не всё и не всегда", p:"P"}, b:{t:"постоянно и следую им", p:"J"} },
+    { prompt:"Обычно я", a:{t:"предварительно обдумываю свои действия", p:"I"}, b:{t:"начинаю действовать, а потом обдумываю", p:"E"} },
+    { prompt:"Я предпочитаю", a:{t:"делать то, чего никогда не было прежде", p:"N"}, b:{t:"вводить перемены последовательно, без радикальных преобразований", p:"S"} },
+    { prompt:"Open-офис для меня", a:{t:"кошмар и ужас", p:"I"}, b:{t:"отличная возможность работать вместе с коллегами", p:"E"} },
+    { prompt:"Я часто", a:{t:"принимаю решения в последний момент", p:"P"}, b:{t:"организую всё заранее и не действую под влиянием импульса", p:"J"} },
+    { prompt:"Я предпочитаю", a:{t:"сначала понять общий смысл, «большую картину», а только потом приступать к деталям", p:"N"}, b:{t:"начинать с конкретных шагов и деталей, тогда сразу понятно, с чем работать", p:"S"} },
+    { prompt:"В ситуациях конфликта", a:{t:"я сохраняю трезвость и оцениваю объективно причины и стороны конфликта", p:"T"}, b:{t:"ставлю себя на место других людей, ощущаю что они чувствуют и испытывают", p:"F"} },
+    { prompt:"У меня", a:{t:"широкий круг друзей и знакомых", p:"E"}, b:{t:"есть 2-3 близких друга, остальные знакомые", p:"I"} },
+    { prompt:"Я предпочитаю", a:{t:"иметь один вариант", p:"J"}, b:{t:"иметь выбор из множества вариантов, альтернатив, сценариев", p:"P"} },
+    { prompt:"Я лучше разбираюсь", a:{t:"в людях, их чувствах, эмоциях и настроениях", p:"F"}, b:{t:"в том, как проанализировать данные и выстроить надёжную систему", p:"T"} },
+    { prompt:"Я человек", a:{t:"практичный и реалистичный", p:"S"}, b:{t:"творческий и с хорошим воображением", p:"N"} },
+    { prompt:"Оказавшись в новом коллективе я", a:{t:"сразу оказываюсь в центре внимания", p:"E"}, b:{t:"нахожусь в тени, присматриваюсь к людям", p:"I"} }
+  ]
+};
+</script>
+
+<script>
+(function(){
+  const Q = CONFIG.questions;
+  const choices = Q.map(()=>null); // 'A' | 'B' | 'skip'
+  let step = -1;
+
+  const foot   = document.getElementById('foot');
+  const nextBtn= document.getElementById('next');
+  const backBtn= document.getElementById('back');
+  const host   = document.getElementById('questions');
+
+  if(CONFIG.brandHandle){ const b=document.getElementById('brand-result'); if(b) b.textContent=CONFIG.brandHandle; }
+
+  // строим экраны вопросов
+  Q.forEach((q, qi)=>{
+    const sec=document.createElement('section');
+    sec.className='screen'; sec.id='screen-q'+qi;
+    sec.innerHTML=`
+      <div class="qhead">
+        <div class="counter">Вопрос ${qi+1} из ${Q.length}</div>
+        <div class="bar"><i style="width:${Math.round(qi/Q.length*100)}%"></i></div>
+        <div class="qtext">${q.prompt}</div>
+      </div>
+      <div class="opts">
+        <button class="opt" data-c="A">${q.a.t}</button>
+        <button class="opt" data-c="B">${q.b.t}</button>
+        <button class="opt skip" data-c="skip">Затрудняюсь с ответом</button>
+      </div>`;
+    host.appendChild(sec);
+
+    sec.querySelectorAll('.opt').forEach(btn=>{
+      const pick=()=>{
+        choices[qi]=btn.dataset.c;
+        sec.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+        btn.classList.add('sel');
+        syncNext();
+      };
+      btn.addEventListener('click', pick);
+      btn.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();} });
+    });
+  });
+
+  function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    window.scrollTo({top:0,behavior:'auto'});
+  }
+
+  function syncNext(){
+    if(step<0 || step>=Q.length) return;
+    const chosen = choices[step]!==null;
+    nextBtn.disabled=!chosen;
+    nextBtn.textContent=chosen ? (step===Q.length-1?'Показать тип':'Далее') : 'Выберите вариант';
+  }
+
+  function render(){
+    if(step<0){
+      show('screen-intro');
+      foot.style.display='block';
+      backBtn.style.display='none';
+      nextBtn.disabled=false;
+      nextBtn.textContent='Хочу узнать свой типаж!';
+      return;
+    }
+    if(step<Q.length){
+      show('screen-q'+step);
+      foot.style.display='block';
+      backBtn.style.display = step>=1 ? 'inline-block':'none';
+      // восстановить выбор
+      const sec=document.getElementById('screen-q'+step);
+      sec.querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel', b.dataset.c===choices[step]));
+      syncNext();
+      return;
+    }
+    foot.style.display='none';
+    renderResult();
+    show('screen-result');
+  }
+
+  function go(){ step++; render(); }
+  function back(){ if(step>-1){ step--; render(); } }
+
+  nextBtn.addEventListener('click', go);
+  backBtn.addEventListener('click', back);
+  document.getElementById('res-back').addEventListener('click', ()=>{ choices.fill(null); step=-1; render(); });
+
+  render();
+
+  function renderResult(){
+    // подсчёт по 4 шкалам
+    const c={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+    Q.forEach((q,i)=>{
+      if(choices[i]==='A') c[q.a.p]++;
+      else if(choices[i]==='B') c[q.b.p]++;
+    });
+    const pick=(x,y,ax)=> c[x]===c[y] ? CONFIG.tieDefault[ax] : (c[x]>c[y]?x:y);
+    const code = pick('E','I','EI')+pick('S','N','SN')+pick('T','F','TF')+pick('J','P','JP');
+
+    document.getElementById('res-code').textContent=code;
+
+    const nm=(CONFIG.typeNames&&CONFIG.typeNames[code])||'';
+    document.getElementById('res-name').textContent=nm;
+
+    const axes=document.getElementById('res-axes');
+    axes.innerHTML='';
+    if(CONFIG.showAxes){
+      const labels={E:'Экстраверсия',I:'Интроверсия',S:'Сенсорика',N:'Интуиция',T:'Логика',F:'Чувство',J:'Суждение',P:'Восприятие'};
+      code.split('').forEach(l=>{
+        const d=document.createElement('span'); d.className='ax'; d.textContent=l+' · '+labels[l]; axes.appendChild(d);
+      });
+    }
+
+    const cta=document.getElementById('res-cta');
+    if(CONFIG.ctaLink){
+      cta.style.display='';
+      cta.textContent=CONFIG.ctaText||'Забери расшифровку';
+      cta.onclick=()=>{ window.location.href=CONFIG.ctaLink.replace('{code}',code); };
+    } else {
+      cta.style.display='none';
+    }
+  }
+})();
+</script>
+</body>
+</html>
