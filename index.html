@@ -140,10 +140,12 @@ const CONFIG = {
     "ESTJ":"Администратор", "ESFJ":"Учитель", "ENFJ":"Наставник", "ENTJ":"Полководец"
   },
 
-  // Куда ведёт кнопка (ваша личка или бот). {code} подставит тип, если нужно.
-  // Оставьте "" — кнопка не появится.
-  ctaLink: "https://t.me/m/y1ztp6PPMGFk",
+  // Куда ведёт кнопка — личка. Тип подставится в текст сообщения (см. ctaMessage).
+  // Оставьте ctaLink пустым "" — кнопка не появится.
+  ctaLink: "https://t.me/svetlanadijon",
   ctaText: "Забери расшифровку",
+  // Текст, который подставится в поле сообщения. {type} = код + название (ENFP Коммуникатор).
+  ctaMessage: "Здравствуйте! Мой типаж по тесту — {type}. Хочу забрать расшифровку и разбор проекта.",
 
   // Показывать буквы-оси под кодом (E · N · F · P). true/false.
   showAxes: true,
@@ -320,7 +322,13 @@ const CONFIG = {
     if(CONFIG.ctaLink){
       cta.style.display='';
       cta.textContent=CONFIG.ctaText||'Забери расшифровку';
-      cta.onclick=()=>{ window.location.href=CONFIG.ctaLink.replace('{code}',code); };
+      const typeStr = nm ? (code+' '+nm) : code;
+      let link = CONFIG.ctaLink.replace('{code}',code);
+      if(CONFIG.ctaMessage){
+        const sep = link.indexOf('?')>=0 ? '&' : '?';
+        link = link + sep + 'text=' + encodeURIComponent(CONFIG.ctaMessage.replace('{type}', typeStr));
+      }
+      cta.onclick=()=>{ window.location.href=link; };
     } else {
       cta.style.display='none';
     }
