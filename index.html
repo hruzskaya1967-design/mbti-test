@@ -140,6 +140,26 @@ const CONFIG = {
     "ESTJ":"Администратор", "ESFJ":"Учитель", "ENFJ":"Наставник", "ENTJ":"Полководец"
   },
 
+  // Ссылки на расшифровку каждого типажа в боте (ManyChat). Кнопка ведёт сюда.
+  botLinks: {
+    "ENFJ":"https://telegram.me/svetlanadijonpro_bot?start=w60772503",
+    "ENFP":"https://telegram.me/svetlanadijonpro_bot?start=w60775947",
+    "ENTJ":"https://telegram.me/svetlanadijonpro_bot?start=w60776430",
+    "ENTP":"https://telegram.me/svetlanadijonpro_bot?start=w60776624",
+    "ESFJ":"https://telegram.me/svetlanadijonpro_bot?start=w60776776",
+    "ESFP":"https://telegram.me/svetlanadijonpro_bot?start=w60777166",
+    "ESTJ":"https://telegram.me/svetlanadijonpro_bot?start=w60777291",
+    "ESTP":"https://telegram.me/svetlanadijonpro_bot?start=w60777401",
+    "INFJ":"https://telegram.me/svetlanadijonpro_bot?start=w60777545",
+    "INFP":"https://telegram.me/svetlanadijonpro_bot?start=w60777793",
+    "INTJ":"https://telegram.me/svetlanadijonpro_bot?start=w60777963",
+    "INTP":"https://telegram.me/svetlanadijonpro_bot?start=w60778067",
+    "ISFJ":"https://telegram.me/svetlanadijonpro_bot?start=w60778384",
+    "ISFP":"https://telegram.me/svetlanadijonpro_bot?start=w60778494",
+    "ISTJ":"https://telegram.me/svetlanadijonpro_bot?start=w60778622",
+    "ISTP":"https://telegram.me/svetlanadijonpro_bot?start=w60778924"
+  },
+
   // Куда ведёт кнопка — личка. Тип подставится в текст сообщения (см. ctaMessage).
   // Оставьте ctaLink пустым "" — кнопка не появится.
   ctaLink: "https://t.me/svetlanadijon",
@@ -323,8 +343,9 @@ const CONFIG = {
       cta.style.display='';
       cta.textContent=CONFIG.ctaText||'Забери расшифровку';
       const typeStr = nm ? (code+' '+nm) : code;
-      let link = CONFIG.ctaLink.replace('{code}',code);
-      if(CONFIG.ctaMessage){
+      const botLink = CONFIG.botLinks && CONFIG.botLinks[code];
+      let link = botLink || CONFIG.ctaLink.replace('{code}',code);
+      if(!botLink && CONFIG.ctaMessage){
         const sep = link.indexOf('?')>=0 ? '&' : '?';
         link = link + sep + 'text=' + encodeURIComponent(CONFIG.ctaMessage.replace('{type}', typeStr));
       }
