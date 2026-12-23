@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Клиенты из блога: план 2027</title>
-<meta name="claude:search" content="Интерактивная диагностика для экспертов: цель по доходу, охваты и вопросы о проекте превращаются в расчёт продаж, нужного охвата и план на 30 дней. Похожа на анкету-калькулятор с результатом и разбором. Светлый кремовый фон, золотые акценты, крупный антиквенный шрифт.">
+<meta name="claude:search" content="Интерактивная диагностика для экспертов: цель по доходу, охваты и вопросы о проекте превращаются в расчёт продаж, нужных просмотров и линейки продуктов. Похожа на анкету-калькулятор с результатом и разбором. Светлый кремовый фон, золотые акценты, крупный антиквенный шрифт.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,700;1,7..72,400&family=Rubik:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ button,input,select{font:inherit;color:inherit}
 <header class="top">
   <div class="brand"><b>Светлана Дижон</b> · стратег экспертных проектов</div>
   <h1>Клиенты из блога: <i>стратегический план на 2027</i></h1>
-  <p class="lead">Диагностика за 7 минут. Покажет, сколько продаж и охвата нужно под вашу цель, вашу точку роста и что делать в ближайшие 30 дней.</p>
+  <p class="lead">Сколько продаж и просмотров нужно, чтобы выйти на ваш доход в 2027? Ответьте на вопросы и увидите свои цифры за 7 минут.</p>
   <nav class="steps" id="steps" aria-label="Шаги"><span>О вас</span><span>Путь аудитории</span><span>Продукт и продажи</span><span>Расчёт</span><span>Результат</span></nav>
 </header>
 
@@ -94,6 +94,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
   <div id="body"></div>
   <div class="err" id="err"></div>
   <div class="nav"><button class="btn ghost" id="back" type="button">Назад</button><button class="btn" id="next" type="button">Дальше</button></div>
+  <button class="add" id="last" type="button" hidden>Открыть мой прошлый результат</button>
   <p class="consent" id="consent" hidden>Нажимая «Показать результат», вы отправляете анонимные ответы Светлане Дижон</p>
 </section>
 
@@ -116,9 +117,6 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .two h3{font-size:22px;margin-bottom:8px}
 .two ul{margin:0;padding-left:20px}
 .two li{margin:4px 0}
-.plan{list-style:none;padding:0;margin:10px 0 0}
-.plan li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
-.plan li b{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:20px;color:var(--gold)}
 .cta{position:relative;overflow:hidden;margin-top:26px;padding:clamp(24px,4vw,40px);border-radius:18px;background:#713a56;color:#fff}
 .cta::before,.cta::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 .cta::before{width:260px;height:260px;right:-90px;top:-130px;border:1px solid rgba(240,200,215,.55)}
@@ -130,6 +128,43 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .cta .btn.gold{height:56px;font-size:17px;background:#c8893a;color:#fff}
 .ctab{display:flex;flex-wrap:wrap;gap:12px}
 .btn.line{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;height:56px}
+.sec{font-size:26px;margin:28px 0 10px}
+.sub{font-size:20px;margin:22px 0 10px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:end}
+.is-res .top h1,.is-res .top .lead,.is-res .steps{display:none}
+.is-res .wrap{grid-template-columns:minmax(0,880px);justify-content:center}
+.rlabel{color:var(--gold);font-weight:600;margin:0 0 8px}
+.res>.ctab{margin:4px 0 0}
+.two.one{grid-template-columns:1fr}
+.how3{font-family:Literata,Georgia,serif;font-size:17px;line-height:1.6;color:#fbeff4;margin:0 0 18px;padding-left:24px;max-width:640px;position:relative}
+.how3 li{margin:0 0 10px;padding-left:4px}
+.cta.mini{padding:24px;margin-top:20px}
+.cta.mini h3{font-size:24px;margin-bottom:16px}
+#last{margin-top:16px}
+.ladder{border:1px solid var(--gold);border-radius:16px;padding:20px;margin-top:22px}
+.ladder .sec{margin-top:0}.ladder p{margin:0 0 14px}
+.lcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.lc{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.lc.on{background:var(--gold2);border-color:var(--gold)}
+.lc small,.lc span{display:block;font-size:14px}.lc small{color:var(--mute)}
+.lc b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:26px;line-height:1.2;margin:4px 0 8px}
+.wsel{max-width:520px;margin:0 0 18px}
+.wsel select{text-overflow:ellipsis}
+.fr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.fh{border:0;padding:0 0 6px;color:var(--mute);font-size:14px}
+.fn{font-weight:600}
+.fv b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(20px,3vw,26px);line-height:1.15}
+.fv small{color:var(--mute);font-size:13px}
+.fs{color:var(--mute);font-size:14px;padding:0 0 12px}
+.fs.ok{color:light-dark(#3d6b3a,#9cc796)}.fs.mid{color:light-dark(#8a6420,#e0bd78)}.fs.bad{color:light-dark(#a3372b,#f0a196);font-weight:600}
+.verdict p{margin:0 0 12px}
+.lab{border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:22px;background:var(--bg)}
+.lab .sec{margin-top:0}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:0 0 12px;font-size:15px}
+.lv output{font-weight:600}
+.lv input{grid-column:1/-1;width:100%;height:32px;margin:0;accent-color:var(--gold)}
+.levout{margin:14px 0}.levout .big{font-size:32px}.levout span{color:var(--mute)}
+@media print{.lab,.wsel{display:none}}
 .consent{color:var(--mute);font-size:13px;margin:10px 0 0;text-align:right}
 @media print{.rail,.nav,.ctab,.cta a.alt,.steps,details,.consent{display:none!important}.wrap{display:block;padding:0}.card{border:0}.cta{background:none;color:#000;border:1px solid #ccc}body{background:#fff}}
 .cta a.alt{display:inline-block;margin-top:14px;color:var(--bg);opacity:.8;font-size:15px}
@@ -138,22 +173,26 @@ summary{cursor:pointer;color:var(--ink)}
 .sample{color:var(--mute);font-size:13px;margin:0 0 14px}
 </style>
 <section class="card res" id="res" hidden>
+  <p class="rlabel">Ваш результат</p>
   <h2 id="rTitle"></h2>
   <div class="kpis" id="kpis"></div>
   <p class="hint" id="split"></p>
-  <div class="bars" id="bars"></div>
-  <p class="hint" id="barNote"></p>
-  <div class="diag" id="diag"></div>
-  <div class="two"><div><h3>Ваша опора</h3><ul id="pros"></ul></div><div><h3>Что ещё разберём</h3><ul id="more"></ul></div></div>
-  <h3 style="font-size:26px;margin-top:26px">План на 30 дней</h3>
-  <ol class="plan" id="plan"></ol>
+  <div class="ctab"><a class="btn gold js-tg" href="#" target="_blank" rel="noopener">Получить расшифровку голосом</a><a class="btn ghost js-bot" href="#" target="_blank" rel="noopener">Вернуться в бот</a></div>
+  <h3 class="sec">Путь к вашей цели</h3>
+  <div id="wayBox"></div>
+  <div class="funnel" id="funnel"></div>
+  <p class="hint" id="funNote"></p>
   <div class="cta">
-    <h3>Голосовой разбор твоего результата</h3>
+    <h3>План на 30 дней соберём на голосовом аудите</h3>
     <div class="rule"></div>
-    <p>Приглашаю тебя на голосовой разбор твоего результата. Разберу, почему у тебя сложилась такая ситуация, дам конкретные шаги и покажу, как прийти к твоей цифре.<br><br>Нажми на кнопку — в Telegram откроется готовое сообщение со словом «Диагностика». Отправь его, и я свяжусь с тобой.</p>
-    <div class="ctab"><a class="btn gold" id="tgBtn" href="#" target="_blank" rel="noopener">Получить голосовой разбор</a><a class="btn line" id="botBtn" href="#" target="_blank" rel="noopener">Вернуться в бот</a></div>
+    <ol class="how3">
+      <li>Вы отправляете мне результат диагностики, я смотрю его вместе с вашим профилем.</li>
+      <li>Записываю голосовое: почему сейчас продажи идут так, как идут, и где ваша точка роста.</li>
+      <li>Даю план на 30 дней: с чего начать, что изменить и что усилить в первую очередь.</li>
+    </ol>
+    <p><b>Остались вопросы? Напишите мне, отвечаю сама, это не бот.</b> По кнопке в Telegram откроется готовое сообщение с вашим результатом.</p>
+    <div class="ctab"><a class="btn gold js-tg" id="tgBtn" href="#" target="_blank" rel="noopener">Получить расшифровку голосом</a><a class="btn line js-bot" id="botBtn" href="#" target="_blank" rel="noopener">Вернуться в бот</a></div>
   </div>
-  <details><summary>Как считается</summary><p id="how"></p></details>
   <div class="nav"><button class="btn ghost" id="edit" type="button">Изменить ответы</button><button class="btn ghost" id="pdf" type="button">Сохранить в PDF / печать</button><button class="btn ghost" id="reset" type="button">Пройти заново</button></div>
 </section>
 </div>
@@ -172,7 +211,7 @@ summary{cursor:pointer;color:var(--ink)}
   <h3>Ваш расчёт</h3>
   <div class="rl"><span>Цель в месяц</span><b id="rGoal">—</b></div>
   <div class="rl"><span>Продаж в месяц</span><b id="rSales">—</b></div>
-  <div class="rl"><span>Потенциал продаж</span><b id="rNeed">—</b></div>
+  <div class="rl"><span>Нужно просмотров</span><b id="rNeed">—</b></div>
   <div class="gauge"><i id="rGauge" style="width:0"></i></div>
   <small id="rNote">Заполните цель — расчёт обновляется сразу</small>
 </aside>
@@ -188,16 +227,43 @@ const SHEET_WEBHOOK = 'https://script.google.com/macros/s/AKfycbyyyVDYXmLK6mkwZK
 
 const CUR = {EUR:{s:'€',n:'евро',k:1},RUB:{s:'₽',n:'рубли',k:100},USD:{s:'$',n:'доллары',k:1}};
 const curSel = () => `<label class="f">Валюта<select id="cur">${Object.keys(CUR).map(k => `<option value="${k}" ${st.cur==k?'selected':''}>${CUR[k].s} ${CUR[k].n}</option>`).join('')}</select></label>`;
-const FMTS = [
-  {id:'st',n:'Instagram: Stories'},
-  {id:'reels',n:'Instagram: Reels'},
-  {id:'car',n:'Instagram: посты и карусели'},
-  {id:'tg',n:'Telegram-канал'},
-  {id:'thr',n:'Threads'},
-  {id:'live',n:'Эфиры и вебинары'},
-  {id:'bot',n:'База чат-бота'},
-  {id:'mail',n:'Email-рассылка'}];
-const LO = .10, HI = .25;
+// ===== ОРИЕНТИРЫ РЫНКА: обновляйте здесь, например раз в квартал =====
+// Порядок: осторожно, средне, хорошо, откуда цифра
+const BENCH_DATE = 'декабрь 2026';
+const BENCH = {
+  w:[.003,.01,.024,'замеры комментариев и практика'],
+  d:[.10,.15,.20,'практика, замеров рынка нет'],
+  k:[.10,.20,.30,'практика автора: 45 кодовых слов, 9 диагностик за месяц'],
+  s:[.15,.25,.35,'оценки практиков и практика автора'],
+  p:[.05,.10,.20,'осторожная оценка'],
+  r:[.003,.01,.024,'по аналогии с кодовым словом'],
+  a:[.20,.30,.40,'оценки и кейсы'],
+  l:[.03,.05,.08,'оценки и кейсы'],
+  t:[.015,.03,.05,'оценки'],
+  m:[.02,.05,.10,'оценки, сильно расходятся']};
+// Сторис: какую долю подписчиков они собирают (Socialinsider, 2025)
+const STORIES = [{from:1000,to:5000,lo:.095,hi:.104,t:'10%'},{from:5000,to:10000,lo:.035,hi:.042,t:'4%'},{from:10000,to:50000,lo:.0135,hi:.02,t:'1,4–2%'}];
+// n — название, s — коротко, f — вопрос, min — с какого количества своя конверсия уже считается
+const STAGE = {
+  views:{get n(){return 'Просмотры публикаций ' + (way().id == 'live' ? 'с приглашением на эфир' : 'с кодовым словом')},s:'просмотр',get f(){return way().id == 'live' ? 'Просмотры публикаций, где вы звали на эфир' : 'Просмотры публикаций, где вы просили написать кодовое слово'},min:1000},
+  words:{n:'Кодовые слова',s:'кодовое слово',f:'Сколько человек написали кодовое слово или первыми начали переписку',min:20,kpi:'кодовых слов в месяц',week:'кодовые слова'},
+  dialogs:{n:'Живые диалоги',s:'диалог',f:'Живые диалоги: человек ответил вам и рассказал о себе',min:10,kpi:'живых диалогов в месяц',week:'живые диалоги'},
+  calls:{n:'Проведённые диагностики и сессии',s:'диагностика',f:'Проведённые бесплатные диагностики, сессии, короткие консультации',min:5,kpi:'диагностик или сессий в месяц',week:'диагностики и сессии'},
+  regs:{n:'Регистрации на эфир',s:'регистрация',f:'Регистрации на эфир',min:20},
+  seen:{n:'Пришли на эфир',s:'зритель эфира',f:'Сколько пришли на эфир',min:20,kpi:'зрителей эфира в месяц',week:'зрители эфира'},
+  lows:{n:'Покупки недорогого продукта',s:'недорогой продукт',f:'Покупки недорогого продукта',min:10,kpi:'покупок недорогого продукта в месяц',week:'покупки недорогого продукта'},
+  sales:{n:'Продажи',s:'продажа',f:'Продажи основных продуктов'},
+  posts:{n:'Публикаций за месяц',f:'Сколько публикаций вышло'},
+  subs:{n:'Подписчики в Instagram',f:'Подписчики в Instagram'},
+  stories:{n:'Зрители сторис',f:'Сколько человек смотрят ваши сторис'}};
+const WAYS = [
+  {id:'call',t:'На бесплатной диагностике, сессии или короткой консультации',d:'Диагностика или сессия',st:['views','words','calls','sales'],r:['w','k','s']},
+  {id:'chat',t:'В переписке, без созвона',st:['views','words','dialogs','sales'],r:['w','d','p']},
+  {id:'live',t:'На эфире, вебинаре или интенсиве',st:['views','regs','seen','sales'],r:['r','a','l']},
+  {id:'low',t:'Сначала недорогой продукт, потом основной',d:'Через недорогой продукт',st:['views','words','lows','sales'],r:['w','t','m']},
+  {id:'other',t:'Другое',st:['views','words','dialogs','sales'],r:['w','d','p']}];
+const wayName = () => way().id == 'other' ? 'Другое' + ((st.wayText||'').trim() ? ': ' + st.wayText.trim() : '') : way().t;
+const wayInp = () => `<label class="f" id="wayOwn" style="margin:12px 0 18px" ${way().id == 'other' ? '' : 'hidden'}>Напишите, как вы продаёте<input id="wayText" type="text" maxlength="200" value="${esc(st.wayText||'')}" placeholder="Например, на живых встречах"><small>Посчитаем по общей схеме: просмотр → обращение → диалог → продажа</small></label>`;
 const TASK = ['Начать зарабатывать на блоге','Удержать доход, который есть','Вернуть доход, который был раньше','Вырасти в доходе'];
 const Q = [
   {id:'pub',t:'Как сейчас выходит ваш контент?',o:[['Регулярно, по плану',{},'Публикуете регулярно'],['Не регулярно, когда есть время',{flow:1,manual:1}],['Сейчас пауза',{flow:2}],['Пока не публикую',{flow:3}]]},
@@ -209,7 +275,7 @@ const Q = [
   {id:'why',t:'Почему человеку стоит подписаться на вас прямо сейчас?',o:[['Есть конкретный повод: материал, разбор или инструмент, на который я веду из контента',{},'Есть повод подписаться'],['Потому что у меня полезно и интересно',{reason:2}],['Показываю экспертность, кейсы и отзывы',{reason:2}],['Отдельного повода нет',{reason:3}]]},
   {id:'cta',m:true,t:'Что вы предлагали в конце последних пяти публикаций?',o:[['Подписаться'],['Написать мне'],['Забрать бесплатный материал'],['Перейти в канал'],['Купить или записаться'],['Ничего конкретного']],
    calc:(v,g,pros) => {if(v.includes(2)) pros.push('Ведёте людей на конкретный материал'); else if(v.length == 1 && v[0] == 5){g.reason += 2; g.bridge += 1;} else g.reason += 1;}},
-  {id:'first',t:'Человек увидел вас впервые и пока не готов писать в директ. Что он может купить для знакомства?',o:[['Недорогой продукт с понятным результатом',{},'Есть первый шаг к покупке'],['Короткую услугу с ценой и записью без переписки',{},'Есть первый шаг к покупке'],['Только консультацию — детали в личке',{bridge:2}],['Только основной курс или сопровождение',{bridge:2}],['Пока ничего',{bridge:3}]]},
+  {id:'first',t:'Человек увидел вас впервые и пока не готов писать в директ. Что он может купить для знакомства?',o:[['Недорогой продукт с понятным результатом',{},'Есть недорогой продукт для знакомства'],['Короткую услугу с ценой и записью без переписки',{},'Есть недорогой продукт для знакомства'],['Только консультацию — детали в личке',{bridge:2}],['Только основной курс или сопровождение',{bridge:2}],['Пока ничего',{bridge:3}]]},
   {id:'sell',m:true,t:'Что вы продаёте сейчас?',o:[['Консультации'],['Личное сопровождение'],['Группы, курсы, обучения'],['Мини-продукты'],['Услуги'],['Клуб или подписку'],['Пока ничего']],
    calc:(v,g) => {if(v.includes(6)) g.bridge += 1;}},
   {id:'sure',t:'Насколько вы уверены в своём продукте?',o:[['Есть результаты клиентов и отзывы',{},'Есть результаты клиентов'],['Знаю, какую задачу решаю, но отзывов пока мало',{}],['Знания есть, продукт ещё собираю',{bridge:2}],['Пока выбираю, что продавать',{bridge:3}]]},
@@ -219,18 +285,18 @@ const Q = [
   {id:'hours',t:'Сколько часов в неделю уходит на контент?',o:[['До 3 часов',{}],['3–7 часов',{manual:1}],['7–15 часов',{manual:2}],['Больше 15 часов',{manual:3}]]},
   {id:'ai',t:'На каком уровне вы используете ИИ в работе?',o:[['Пока не использую',{manual:2}],['Иногда помогает с текстами',{manual:1}],['Автоматизирую контент с агентами',{},'ИИ уже снимает рутину с контентом'],['Продвинутый уровень: агенты ведут несколько процессов — контент, аналитику, продажи',{},'ИИ работает на несколько процессов']]}];
 const GAP = {
-  flow:{t:'Привести новых людей',w:'Сейчас продажи идут от тех, кто уже вас знает. Чтобы доход рос, к ним нужен постоянный приток новых людей.',s:'Каждый день одна публикация для неподписчиков — пробный Reels или карусель — с кодовым словом в конце.'},
-  reason:{t:'Дать причину подписаться',w:'Новые люди видят ваш контент. Следующий шаг — понятный повод остаться: что человек получит, подписавшись именно на вас.',s:'Сделайте один инструмент по кодовому слову — расчёт, шаблон или разбор — и ставьте это слово под каждую публикацию недели.'},
-  bridge:{t:'Создать первый шаг к покупке',w:'Новому человеку проще начать с небольшого продукта, чем сразу купить основной. Такой первый шаг ведёт его к большой покупке.',s:'Соберите один недорогой продукт на одну задачу с результатом за вечер и предлагайте его сразу после лид-магнита.'},
-  manual:{t:'Снять с себя рутину',w:'Контент и продажи сейчас забирают много ваших часов. Освободив время от рутины, вы сможете вложить его в рост.',s:'Выберите одну повторяющуюся задачу — темы, тексты, карусели — и отдайте её ИИ-агенту на этой неделе.'}};
+  flow:{t:'Привести новых людей'},
+  reason:{t:'Дать причину подписаться'},
+  bridge:{t:'Собрать продукт и путь к нему'},
+  path:{t:'Показать, как у вас купить'},
+  grow:{t:'Нарастить то, что уже работает'}};
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf = n => new Intl.NumberFormat('ru-RU').format(Math.round(n));
-let st = {goal:3000,cur:'EUR',niche:'',prods:[{n:'',p:'',t:''}],f:{},a:{},si:0,done:false};
-FMTS.forEach(f => st.f[f.id] = {r:'',off:false});
-try{const s = JSON.parse(localStorage.getItem('diag27c')||'null'); if(s && s.prods) st = Object.assign(st, s);}catch(e){}
-const save = () => {try{localStorage.setItem('diag27c', JSON.stringify(st));}catch(e){}};
+let st = {goal:3000,cur:'EUR',niche:'',prods:[{n:'',p:'',t:''}],m:{},a:{},si:0,done:false};
+try{const s = JSON.parse(localStorage.getItem('diag27f')||'null'); if(s && s.prods) st = Object.assign(st, s);}catch(e){}
+const save = () => {try{localStorage.setItem('diag27f', JSON.stringify(st));}catch(e){}};
 const arr = id => Array.isArray(st.a[id]) ? st.a[id] : [];
 const ans = q => q.m ? arr(q.id).length > 0 : (st.a[q.id] != null && !Array.isArray(st.a[q.id]));
 const money = n => nf(n)+' '+CUR[st.cur].s;
@@ -251,21 +317,19 @@ function updProds(){
   let sum = 0;
   st.prods.forEach((p,i) => { const n = +p.p > 0 && +p.t > 0 ? Math.ceil(+p.t / +p.p) : 0; sum += +p.t || 0; if($('need'+i)) $('need'+i).textContent = n ? `Нужно продаж в месяц: ${nf(n)}` : ''; });
   const left = (+st.goal||0) - sum;
+  const one = st.prods.filter(p => +p.p > 0);
+  if(one.length == 1 && left > 0){ if($('left')) $('left').textContent = `Продукт пока один, поэтому на всю цель ${money(+st.goal)} нужно продаж: ${nf(Math.ceil(+st.goal/+one[0].p))}. Можно добавить ещё продукт`; st.prods.forEach((p,i) => { if($('need'+i)) $('need'+i).textContent = ''; }); return; }
   if($('left')) $('left').textContent = left > 0 ? `Осталось распределить: ${money(left)}` : left < 0 ? `Распределено больше цели на ${money(-left)}` : 'Вся цель распределена';
 }
-function drawFmts(){
-  $('fmts').innerHTML = FMTS.map(f => `<div class="fmt"><div class="nm">${f.n}<small id="pot-${f.id}"></small></div>
-    <label class="f">Охват одной публикации<input data-f="${f.id}" data-k="r" type="number" min="0" inputmode="numeric" value="${esc(st.f[f.id].r)}"></label>
-    <label class="chk"><input type="checkbox" data-f="${f.id}" data-k="off" ${st.f[f.id].off?'checked':''}> Не продаю здесь</label></div>`).join('');
-  updPot();
-}
-function updPot(){
-  FMTS.forEach(f => { const el = $('pot-'+f.id); if(!el) return; const r = +st.f[f.id].r||0; el.textContent = st.f[f.id].off ? 'здесь не продаю' : r ? `Потенциал при 10–25%: ${nf(Math.floor(r*LO))}–${nf(Math.floor(r*HI))} продаж` : ''; });
+const waySel = id => `<label class="f wsel" for="${id}">Как вы продаёте<select id="${id}" data-way>${WAYS.map((w,i) => `<option value="${i}" ${(st.a.way||0) === i ? 'selected' : ''}>${w.d || w.t}</option>`).join('')}</select></label>${wayInp()}`;
+function drawFacts(){
+  const f = (k,opt) => `<label class="f">${STAGE[k].f}<input data-m="${k}" type="number" min="0" inputmode="numeric" value="${esc(st.m[k] ?? '')}"></label>`;
+  $('facts').innerHTML = `${waySel('wayF')}<div class="fg">${f('views')}${way().st.slice(1).map(k => f(k)).join('')}</div>`;
 }
 const STAGES = ['О вас','Путь аудитории','Продукт и продажи','Расчёт','Результат'];
 const SCR = [{g:0,k:'niche'},{g:0,k:'task'},{g:0,k:'goal'}]
   .concat(Q.map((q,i) => ({g: i < 8 ? 1 : 2, q})))
-  .concat([{g:3,k:'prods'},{g:3,k:'fmts'}]);
+  .concat([{g:3,k:'prods'},{g:3,k:'way'},{g:3,k:'facts'}]);
 const opts = (name, list, multi, chosen) => `<div class="opts">${list.map((t,j) => `<label><input type="${multi?'checkbox':'radio'}" name="${name}" value="${j}" ${chosen(j)?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
 function render(){
   const i = Math.min(st.si||0, SCR.length-1), x = SCR[i];
@@ -275,11 +339,12 @@ function render(){
   else if(x.k == 'task') h = `<div class="q"><p>Какую задачу по доходу вы хотите решить в 2027?</p><small>Выберите один вариант</small>${opts('task', TASK, false, j => st.a.task === j)}</div>`;
   else if(x.k == 'goal') h = `<h2>Сколько хотите получать в месяц?</h2><p class="hint">Сумма, на которую хотите выйти</p><div class="row one"><label class="f">Доход в месяц<input id="goal" type="number" min="0" inputmode="numeric" value="${esc(st.goal)}"></label>${curSel()}</div>`;
   else if(x.k == 'prods') h = `<h2>Соберём вашу цель из продаж</h2><p class="hint">Распределите желаемый доход ${money(+st.goal||0)} между продуктами вашей линейки</p><div class="row one">${curSel()}</div><div id="prods"></div><button class="add" id="addProd" type="button">+ Добавить продукт или тариф</button><p class="need" id="left"></p>`;
-  else if(x.k == 'fmts') h = `<h2>Кто видит ваше предложение?</h2><p class="hint">Охват одной публикации там, где вы прогреваете и продаёте. Для продуктов дороже 20 € ориентир — покупают 10–25% утеплённой аудитории, которая видит предложение. Где не ведёте или не продаёте — отметьте «Не продаю здесь».</p><div id="fmts"></div>`;
+  else if(x.k == 'way') h = `<div class="q"><p>Как вы чаще всего продаёте?</p><small>Выберите основной путь, по нему посчитаем шаги до продажи</small>${opts('way', WAYS.map(w => w.t), false, j => st.a.way === j)}${wayInp()}</div>`;
+  else if(x.k == 'facts') h = `<h2>Ваши цифры за прошлый месяц</h2><p class="hint">Можно примерно. Не знаете — оставьте пустым. Не было — поставьте 0.</p><div id="facts"></div>`;
   else { const q = x.q; h = `<div class="q"><p>${q.t}</p><small>${q.h || (q.m ? 'Можно выбрать несколько' : 'Выберите один вариант')}</small>${opts(q.id, q.o.map(o => o[0]), q.m, j => q.m ? arr(q.id).includes(j) : st.a[q.id] === j)}</div>`; }
   $('body').innerHTML = h;
   if(x.k == 'prods') drawProds();
-  if(x.k == 'fmts') drawFmts();
+  if(x.k == 'facts') drawFacts();
   const last = i == SCR.length-1;
   $('next').textContent = last ? 'Показать результат' : 'Дальше';
   $('next').className = last ? 'btn gold' : 'btn';
@@ -293,26 +358,85 @@ function valid(x){
   if(x.k == 'niche') return st.niche.trim() ? '' : 'Напишите, чем вы занимаетесь';
   if(x.k == 'task') return st.a.task != null ? '' : 'Выберите вариант ответа';
   if(x.k == 'goal') return +st.goal > 0 ? '' : 'Укажите сумму';
-  if(x.k == 'prods') return st.prods.some(p => +p.p > 0) ? '' : 'Укажите хотя бы один продукт и цену';
+  if(x.k == 'prods') {
+    const ps = st.prods.filter(p => +p.p > 0); if(!ps.length) return 'Укажите хотя бы один продукт и цену';
+    const left = (+st.goal||0) - ps.reduce((a,p) => a + (+p.t||0), 0);
+    return ps.length > 1 && ps.every(p => +p.t > 0) && left > 0 ? `Осталось распределить ${money(left)}: увеличьте доход с одного из продуктов` : '';
+  }
+  if(x.k == 'way') return st.a.way == null ? 'Выберите вариант ответа' : way().id == 'other' && !(st.wayText||'').trim() ? 'Напишите, как вы продаёте' : '';
+  if(x.k == 'facts'){
+    const ks = [...way().st,'posts','subs','stories'];
+    if(ks.some(k => fact(k) != null && fact(k) < 0)) return 'Числа не могут быть меньше нуля';
+    const seq = way().st.filter(k => fact(k) != null);
+    for(let i = 1; i < seq.length; i++) if(fact(seq[i]) > fact(seq[i-1])) return `Проверьте числа: «${STAGE[seq[i]].n}» не может быть больше, чем «${STAGE[seq[i-1]].n}»`;
+    return '';
+  }
   if(x.q) return ans(x.q) ? '' : 'Выберите вариант ответа';
   return '';
 }
-function show(res){
-  $('sc').hidden = res; $('res').hidden = !res; st.done = res; save();
-  if(res){ result(); stage(4); $('res').scrollIntoView({block:'start', behavior:'smooth'}); } else { render(); $('sc').scrollIntoView({block:'start', behavior:'smooth'}); }
+// Две страницы: анкета и результат (#result). Кнопка «назад» в браузере работает
+const ready = () => st.done && !SCR.some(y => valid(y));
+function view(res){
+  $('sc').hidden = res; $('res').hidden = !res;
+  document.body.classList.toggle('is-res', res);
+  if(res) result(); else render();
   rail();
+  if(res) $('rail').hidden = true;
+  $('last').hidden = res || !ready();
+  window.scrollTo(0,0);
 }
+function show(res){
+  if(res) st.done = true;
+  save();
+  try{ if(res !== (location.hash == '#result')) history.pushState(null, '', res ? '#result' : location.href.split('#')[0]); }catch(e){}
+  view(res);
+}
+window.addEventListener('popstate', () => view(location.hash == '#result' && ready()));
 
-function calc(){
+const pl = (n,a,b,c5) => { const m10=n%10, m100=n%100; return m10===1&&m100!==11 ? a : m10>=2&&m10<=4&&(m100<12||m100>14) ? b : c5; };
+const up = x => Math.ceil(x - 1e-9);
+const rnd = n => n >= 100000 ? Math.round(n/1000)*1000 : n >= 10000 ? Math.round(n/100)*100 : n;
+const pc = x => new Intl.NumberFormat('ru-RU',{maximumFractionDigits: x < .01 ? 2 : x < .1 ? 1 : 0}).format(x*100)+'%';
+const span = (a,b) => { const x = rnd(Math.min(a,b)), y = rnd(Math.max(a,b)); return x === y ? nf(x) : `${nf(x)}–${nf(y)}`; };
+const fact = k => { const v = st.m[k]; return v === '' || v == null || !isFinite(+v) ? null : +v; };
+const way = () => WAYS[st.a.way] || WAYS[0];
+
+// Сколько продаж нужно: k — во сколько раз изменилась цена
+function salesPlan(k = 1){
   const goal = +st.goal||0;
-  const ps = st.prods.filter(p => +p.p > 0);
+  const ps = st.prods.filter(p => +p.p > 0).map(p => ({...p}));
+  if(ps.length == 1) ps[0].t = Math.max(goal, +ps[0].t||0);   // один продукт закрывает всю цель
   const fixed = ps.reduce((a,p) => a + (+p.t||0), 0), free = ps.filter(p => !(+p.t));
   const rest = Math.max(goal - fixed, 0) / (free.length || 1);
-  let sales = 0;
-  const rows = ps.map(p => { const t = +p.t || rest, n = t > 0 ? Math.ceil(t / +p.p) : 0; sales += n; return {n: p.n || 'Продукт', p:+p.p, t, s:n}; });
-  const ch = FMTS.filter(f => !st.f[f.id].off && +st.f[f.id].r > 0).map(f => ({n:f.n, r:+st.f[f.id].r, lo:Math.floor(+st.f[f.id].r*LO), hi:Math.floor(+st.f[f.id].r*HI)}));
-  const lo = ch.reduce((a,x) => a + x.lo, 0), hi = ch.reduce((a,x) => a + x.hi, 0);
-  return {goal, rows, sales, ch, lo, hi, ratio: sales ? lo/sales : 0};
+  const rows = ps.map(p => { const t = +p.t || rest; return {n: p.n || 'Продукт', p:+p.p, t, s: t > 0 ? up(t / (+p.p * k)) : 0}; });
+  const sales = rows.reduce((a,r) => a + r.s, 0);
+  let main = sales, first = 0;
+  if(way().id == 'low' && rows.length > 1){ const c = rows.reduce((a,r) => r.p < a.p ? r : a); first = c.s; main = sales - c.s; }
+  return {goal, rows, sales, main, first};
+}
+// Идём от продаж назад к просмотрам
+function chain(rates, plan){
+  const s = way().st, need = Array(s.length).fill(0);
+  need[s.length-1] = plan.main;
+  for(let i = s.length-2; i >= 0; i--){ need[i] = up(need[i+1] / rates[i]); if(s[i] == 'lows') need[i] = Math.max(need[i], plan.first); }
+  return need;
+}
+function calc(){
+  const plan = salesPlan(), w = way();
+  const steps = w.r.map((id,i) => {
+    const b = BENCH[id], a = fact(w.st[i]), z = fact(w.st[i+1]);
+    const both = a != null && z != null && a > 0 && z <= a, enough = both && a >= STAGE[w.st[i]].min;
+    const own = enough && z > 0 ? z/a : null, zero = enough && z === 0;
+    return {id, b, a, z, own, zero, low: zero || (own != null && own < b[0]), few: a > 0 && z != null && !enough && z <= a, i};
+  });
+  const pick = j => steps.map(x => x.b[j]);   // считаем только по средним показателям
+  const mid = chain(pick(1), plan), hi = chain(pick(2), plan);
+  // Слабый этап: где своя конверсия сильнее всего отстаёт от среднего ориентира
+  let weak = null;
+  steps.forEach(x => { const q = x.zero ? Infinity : x.own != null ? x.b[1]/x.own : 0; if(q > 1.05 && (!weak || q > weak.q)) weak = {...x, q}; });
+  const views = fact('views');
+  const pot = j => views ? Math.floor(pick(j).reduce((a,b) => a*b, views) + 1e-9) : null;
+  return {...plan, w, steps, mid, hi, weak, views, pot: [pot(0),pot(1),pot(2)]};
 }
 
 function score(c){
@@ -322,54 +446,61 @@ function score(c){
     if(q.m){ if(q.calc) q.calc(arr(q.id), g, pros); else arr(q.id).forEach(j => { const o = q.o[j]; for(const x in (o[1]||{})) g[x] += o[1][x]; if(o[2] && !pros.includes(o[2])) pros.push(o[2]); }); return; }
     const o = q.o[st.a[q.id]]; for(const x in o[1]) g[x] += o[1][x]; if(o[2] && !pros.includes(o[2])) pros.push(o[2]);
   });
-  if(c.sales){ if(c.hi < c.sales) g.flow += 2; else if(c.lo < c.sales) g.flow += 1; else {g.bridge += 2; pros.push('Ваше предложение видит достаточно людей');} }
-  const order = Object.keys(g).sort((a,b) => g[b] - g[a]);
-  return {g, order, pros};
+  if(c.main && c.views){ if(c.views < c.hi[0]) g.flow += 2; else if(c.views < c.mid[0]) g.flow += 1; else if(!c.steps.some(x => x.low)) pros.push('Просмотров хватает на вашу цель'); }
+  if(c.weak) g[c.weak.i == 0 ? 'reason' : 'bridge'] += 2;
+  const order = ['flow','reason','bridge'].sort((a,b) => g[b] - g[a]);   // рутину не предлагаем: сначала собранный проект
+  if(g[order[0]] < 2) order.unshift('grow');   // один балл — ещё не точка роста
+  // Продукт и продажи есть — не советуем собирать продукт
+  if(st.a.sure <= 1 && st.a.sales !== 4) order.forEach((k,i) => { if(k == 'bridge') order[i] = 'path'; });
+  g.path = g.bridge; g.grow = 0;
+  // Не хвалим за то, что тут же советуем улучшить
+  const no = {flow:['Новые люди приходят каждую неделю','Покупают новые люди','Выходите к новым людям сразу в нескольких местах','Просмотров хватает на вашу цель'],reason:['Есть повод подписаться','Ведёте людей на конкретный материал'],bridge:['Новые люди доходят до места продаж','Новые люди доходят до оплаты','Есть недорогой продукт для знакомства','Регулярные продажи'],path:['Новые люди доходят до места продаж','Новые люди доходят до оплаты','Есть недорогой продукт для знакомства']}[order[0]] || [];
+  return {g, order, pros: pros.filter(p => !no.includes(p))};
 }
 
 function rail(){
   const c = calc();
   $('rGoal').textContent = c.goal ? money(c.goal) : '—';
   $('rSales').textContent = c.sales ? nf(c.sales) : '—';
-  $('rNeed').textContent = c.ch.length ? `${nf(c.lo)}–${nf(c.hi)}` : '—';
-  $('rGauge').style.width = (c.sales ? Math.min(100, c.lo/c.sales*100) : 0) + '%';
-  $('rNote').textContent = !c.sales ? 'Распределите цель между продуктами' : !c.ch.length ? 'Укажите охват там, где вы продаёте' : c.lo >= c.sales ? 'Людей, которые видят предложение, хватает на цель' : 'Предложение видит меньше людей, чем нужно под цель';
-  updProds(); updPot();
+  $('rNeed').textContent = c.main ? nf(rnd(c.mid[0])) : '—';
+  $('rGauge').style.width = (c.main && c.views ? Math.min(100, c.views/c.mid[0]*100) : 0) + '%';
+  $('rNote').textContent = !c.sales ? 'Распределите цель между продуктами' : !c.views ? 'Примерный расчёт' : `Сейчас у вас ${nf(c.views)} просмотров в месяц`;
+  updProds();
   return c;
 }
 
-function result(){
-  const c = rail(), s = score(c), m = GAP[s.order[0]];
-  $('rTitle').textContent = !c.ch.length ? `Под вашу цель нужно ${nf(c.sales)} продаж в месяц` : c.lo >= c.sales ? 'Людей, которые видят ваше предложение, хватает на цель. Следующий шаг — довести их до покупки' : `Под цель нужно ${nf(c.sales)} продаж. Ваше предложение пока видит меньше людей, чем для этого нужно`;
-  const pl = (n,a,b,c5) => { const m10=n%10, m100=n%100; return m10===1&&m100!==11 ? a : m10>=2&&m10<=4&&(m100<12||m100>14) ? b : c5; };
-  const need = s2 => `${nf(Math.ceil(s2/HI))}–${nf(Math.ceil(s2/LO))}`;
-  const reachNow = c.ch.reduce((a,x) => a + x.r, 0);
-  $('kpis').innerHTML = [[nf(c.sales),'продаж в месяц'],[c.sales ? need(c.sales) : '—','человек должны увидеть ваше предложение'],[c.ch.length ? nf(reachNow) : '—','ваш охват сейчас там, где вы продаёте'],[c.ch.length ? `${nf(c.lo)}–${nf(c.hi)}` : '—','потенциал продаж при 10–25%']].map(x => `<div class="kpi"><div class="big">${x[0]}</div><span>${x[1]}</span></div>`).join('');
-  $('split').innerHTML = 'Какой охват нужен под каждый продукт (купят 10–25% тех, кто увидел предложение): ' + c.rows.map(r => `<b>${esc(r.n)}</b> — ${nf(r.s)} ${pl(r.s,'продажа','продажи','продаж')} по ${money(r.p)}, нужно ${need(r.s)} зрителей`).join(' · ');
-  const mx = Math.max(c.sales, ...c.ch.map(x => x.hi), 1);
-  $('bars').innerHTML = `<div class="bar"><span>Нужно продаж</span><i style="width:${c.sales/mx*100}%"></i><b>${nf(c.sales)}</b></div>` + c.ch.map(x => `<div class="bar have"><span>${esc(x.n.replace('Instagram: ',''))}</span><i style="width:${x.hi/mx*100}%"></i><b>${nf(x.lo)}–${nf(x.hi)}</b></div>`).join('');
-  $('barNote').textContent = 'Потенциал — сколько продаж может дать одна публикация с предложением, если купят 10–25% тех, кто её увидел. Если потенциал больше нужного, а продаж нет, людей хватает — следующий шаг смотрите ниже.';
-  $('diag').innerHTML = `<small>Ваша точка роста</small><h3>${m.t}</h3><p>${m.w}</p><p><b>Первый шаг на этой неделе:</b> ${m.s}</p>`;
-  $('pros').innerHTML = (s.pros.length ? s.pros.slice(0,4) : ['Вы честно посмотрели на свой проект — с этого начинается сборка']).map(p => `<li>${esc(p)}</li>`).join('');
+function funnel(c){
+  $('funnel').innerHTML = `<div class="fr fh"><span>Этап</span><span>Нужно в месяц</span><span>У вас сейчас</span></div>` + c.w.st.map((k,i) => {
+    const f = fact(k);
+    return `<div class="fr"><span class="fn">${k == 'sales' && c.w.id == 'low' && c.first ? 'Продажи остальных продуктов' : STAGE[k].n}</span><span class="fv"><b>${nf(rnd(c.mid[i]))}</b></span><span class="fv"><b>${f == null ? '—' : nf(f)}</b></span></div>`;
+  }).join('');
+}
+
+
+function result(send = true){
+  const c = rail(), s = score(c), m = GAP[s.order[0]], n = c.w.st.length;
+  const need = `около ${nf(rnd(c.mid[0]))}`;
+  $('rTitle').textContent = `Под вашу цель нужно ${nf(c.sales)} ${pl(c.sales,'продажа','продажи','продаж')} в месяц`;
+  const pre = c.w.st[n-2];
+  $('kpis').innerHTML = [[nf(c.sales),pl(c.sales,'продажа','продажи','продаж')+' в месяц'],[nf(rnd(c.mid[n-2])), STAGE[pre].kpi],[nf(rnd(c.mid[0])),way().id == 'live' ? 'просмотров с приглашением на эфир' : 'просмотров с кодовым словом'],[c.views ? nf(c.views) : '—','таких просмотров сейчас']].map(x => `<div class="kpi"><div class="big">${x[0]}</div><span>${x[1]}</span></div>`).join('');
+  $('split').innerHTML = 'Из чего складывается цель: ' + c.rows.map(r => `<b>${esc(r.n)}</b> — ${nf(r.s)} ${pl(r.s,'продажа','продажи','продаж')} по ${money(r.p)}`).join(' · ') + (c.first ? '. Самый недорогой продукт считаем первым шагом к остальным.' : '');
+  $('wayBox').innerHTML = waySel('wayR');
+  funnel(c);
+  $('funNote').innerHTML = `Примерный расчёт по средним показателям. Это не обещание результата.`;
   const extra = s.order.slice(1,3).filter(k => s.g[k] >= 2);
-  $('more').innerHTML = (extra.length ? extra.map(k => `<li><b>${GAP[k].t}.</b> Разберём в голосовом</li>`).join('') : '<li>Других заметных точек роста по ответам нет.</li>') + '<li><b>Ваше предложение и позиционирование.</b> По ответам их не видно — Светлана посмотрит ваш профиль в голосовом разборе</li>';
-  const sw = Math.ceil(c.sales/4.3);
-  $('plan').innerHTML = [
-    ['Неделя 1', `Начать с точки роста: ${m.s.charAt(0).toLowerCase()+m.s.slice(1)}`],
-    ['Неделя 2', extra.length ? `Взяться за вторую точку роста — «${GAP[extra[0]].t.toLowerCase()}». План для него — в голосовом разборе.` : 'Закрепить первый шаг: делать его каждый день и смотреть, как меняются цифры.'],
-    ['Недели 3–4', `Ритм: показывать предложение в каждом месте продаж минимум 2 раза в неделю. Цель — ${nf(sw)} ${pl(sw,'продажа','продажи','продаж')} в неделю.`],
-    ['Каждую пятницу', 'Сверить три цифры: охват публикаций с предложением, заявки, продажи. Меняем только тот шаг, где цифра проседает.']].map(x => `<li><b>${x[0]}</b><span>${esc(x[1])}</span></li>`).join('');
-  $('how').textContent = 'Продаж нужно = доход с продукта ÷ цена, по каждому продукту линейки. Потенциал = охват одной публикации там, где вы показываете предложение × 10–25%. Это ориентир для продуктов дороже 20 € из утеплённой аудитории, а не обещание: проверьте его на своих цифрах.';
-  const msg = `ДИАГНОСТИКА\nНиша: ${st.niche||'—'}\nЗадача: ${TASK[st.a.task] || '—'}\nЦель: ${money(c.goal)} в месяц, ${nf(c.sales)} продаж\nПотенциал продаж: ${nf(c.lo)}–${nf(c.hi)}\nТочка роста: ${m.t}\nЕщё: ${extra.map(k => GAP[k].t).join('; ') || '—'}`;
-  $('tgBtn').href = `https://t.me/${TG_USER}?text=${encodeURIComponent(msg)}`;
-  $('botBtn').href = `https://t.me/${BOT_USER}`;
-  if(SHEET_WEBHOOK){
-    const qa = Q.filter(q => ans(q)).map(q => q.t + ': ' + (q.m ? arr(q.id).map(j => q.o[j][0]).join('; ') : q.o[st.a[q.id]][0])).join('\n');
+  const weakTxt = c.weak ? `${STAGE[c.w.st[c.weak.i]].s} → ${STAGE[c.w.st[c.weak.i+1]].s}` : '—';
+  const msg = `ДИАГНОСТИКА\nНиша: ${st.niche||'—'}\nЗадача: ${TASK[st.a.task] || '—'}\nЦель: ${money(c.goal)} в месяц\nПродукты: ${c.rows.map(r => `${r.n}, ${money(r.p)}`).join('; ')}\nПродаю: ${wayName()}\n\nНужно / сейчас:\n${c.w.st.map((k,i) => `${STAGE[k].n}: ${nf(rnd(c.mid[i]))} / ${fact(k) == null ? '—' : nf(fact(k))}`).join('\n')}`;
+  const tgUrl = `https://t.me/${TG_USER}?text=${encodeURIComponent(msg)}`;
+  document.querySelectorAll('.js-tg').forEach(a => a.href = tgUrl);
+  document.querySelectorAll('.js-bot').forEach(a => a.href = `https://t.me/${BOT_USER}`);
+  // Ответы уходят в таблицу только с опубликованного сайта, не из копии на компьютере
+  if(send && SHEET_WEBHOOK && location.hostname.endsWith('github.io')){
+    const qa = Q.filter(q => ans(q)).map(q => q.t + ': ' + (q.m ? arr(q.id).map(j => q.o[j][0]).join('; ') : q.o[st.a[q.id]][0])).join('\n') + `\nКак продаёт: ${wayName()}\nСлабый этап: ${weakTxt}`;
     const row = {
       niche: st.niche||'', task: TASK[st.a.task]||'', goal: c.goal, cur: st.cur,
       products: c.rows.map(r => `${r.n}: ${r.p} × ${r.s}`).join('; '),
-      sales: c.sales, need: c.sales ? need(c.sales) : '', reach: reachNow,
-      places: c.ch.map(x => `${x.n}: ${x.r}`).join('; '), potential: c.ch.length ? `${c.lo}–${c.hi}` : '',
+      sales: c.sales, need, reach: c.views || '',
+      places: [...c.w.st,'posts','subs','stories'].filter(k => fact(k) != null).map(k => `${STAGE[k].n}: ${fact(k)}`).join('; '), potential: c.views ? `${c.pot[0]}–${c.pot[2]}` : '',
       gap: m.t, extra: extra.map(k => GAP[k].t).join('; '), answers: qa
     };
     const key = JSON.stringify(row);
@@ -381,14 +512,15 @@ document.addEventListener('input', e => {
   const t = e.target;
   if(t.id == 'goal') st.goal = t.value;
   else if(t.id == 'cur') st.cur = t.value;
+  else if(t.id == 'wayText') st.wayText = t.value;
   else if(t.id == 'niche') st.niche = t.value;
   else if(t.dataset.p != null) st.prods[t.dataset.p][t.dataset.k] = t.value;
-  else if(t.dataset.f) st.f[t.dataset.f][t.dataset.k] = t.type == 'checkbox' ? t.checked : t.value;
-  else if(t.type == 'radio') st.a[t.name] = +t.value;
+  else if(t.dataset.m) st.m[t.dataset.m] = t.value;
+  else if(t.type == 'radio') { st.a[t.name] = +t.value; if(t.name == 'way') $('wayOwn').hidden = way().id != 'other'; }
   else if(t.type == 'checkbox'){ const none = Q.find(q => q.id == t.name).o.length-1; let v = [...document.querySelectorAll(`input[name="${t.name}"]:checked`)].map(x => +x.value); if(+t.value == none && t.checked) v = [none]; else v = v.filter(x => x != none); st.a[t.name] = v; document.querySelectorAll(`input[name="${t.name}"]`).forEach(x => x.checked = v.includes(+x.value)); }
   save(); rail();
 });
-document.addEventListener('change', e => { if(e.target.id == 'cur'){ st.cur = e.target.value; save(); rail(); if($('prods')) drawProds(); } });
+document.addEventListener('change', e => { if(e.target.id == 'wayText' && !$('res').hidden){ setTimeout(() => result(false)); return; } if(e.target.dataset.way != null){ const id = e.target.id; st.a.way = +e.target.value; save(); if(!$('res').hidden) result(false); else { drawFacts(); rail(); $('err').textContent = ''; } if($(id)) $(id).focus(); return; } if(e.target.id == 'cur'){ st.cur = e.target.value; save(); rail(); if($('prods')) drawProds(); } });
 document.addEventListener('click', e => {
   if(e.target.id == 'addProd'){ st.prods.push({n:'',p:''}); drawProds(); save(); }
   const d = e.target.closest('[data-del]'); if(d){ st.prods.splice(+d.dataset.del,1); drawProds(); save(); rail(); }
@@ -397,10 +529,13 @@ $('back').onclick = () => { if((st.si||0) > 0){ st.si--; save(); render(); } };
 $('next').onclick = () => { const x = SCR[st.si||0], e = valid(x); if(e){ $('err').textContent = e; return; } if((st.si||0) == SCR.length-1){ const bad = SCR.findIndex(y => valid(y)); if(bad >= 0){ st.si = bad; render(); $('err').textContent = valid(SCR[bad]); return; } show(true); } else { st.si = (st.si||0)+1; save(); render(); $('sc').scrollIntoView({block:'start', behavior:'smooth'}); } };
 $('edit').onclick = () => { st.si = 0; show(false); };
 $('pdf').onclick = () => { try{ window.print(); }catch(e){} };
-$('reset').onclick = () => { try{localStorage.removeItem('diag27c');}catch(e){} location.reload(); };
+$('reset').onclick = () => { try{localStorage.removeItem('diag27f');}catch(e){} location.reload(); };
 
-if(st.done && !SCR.some(y => valid(y))) show(true); else { st.done = false; render(); }
-rail();
+if(st.done && location.hash != '#result') st.si = 0;
+if(location.hash == '#result' && !ready()) try{ history.replaceState(null, '', location.href.split('#')[0]); }catch(e){}
+view(location.hash == '#result' && ready());
+$('last').onclick = () => show(true);
+
 }
 </script>
 </body>
